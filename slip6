@@ -1,38 +1,94 @@
 #q1
 
+//save as app.js
+//run on terminal:- num init -y
+//to run terminal:- node app.js
+//open api tester i.e postman
+//create post api request http://localhost:3000/products
+//select body raw json
+//type { "id":5,"name":"Laptop","price":65000}
+//hit send
+
+
+
+
 const express = require('express');
+const bodyParser = require('body-parser');
+
 const app = express();
+const PORT = 3000;
 
-app.use(express.json());
+app.use(bodyParser.json());
 
-// Products array
 let products = [];
 
-// Create Product
 app.post('/products', (req, res) => {
-    products.push(req.body);
-    res.send("Product Added Successfully");
+  const { id, name, price } = req.body;
+
+  if (!id || !name || !price) {
+    return res.status(400).json({ error: 'Please provide id, name, and price' });
+  }
+
+  products.push({ id, name, price });
+  res.status(201).json({ message: 'Product added successfully', products });
 });
 
-// Read Products
 app.get('/products', (req, res) => {
-    res.json(products);
+  res.json(products);
 });
 
-// Start Server
-app.listen(3000, () => {
-    console.log("Server running on port 3000");
+app.listen(PORT, () => {
+  console.log(`🚀 Server running at http://localhost:${PORT}`);
 });
+
 
 #q2
 
-let companies = [
-    {id: 1, name: "Google", employees: 50},
-    {id: 2, name: "Microsoft", employees: 25},
-    {id: 3, name: "Amazon", employees: 40},
-    {id: 4, name: "Infosys", employees: 20}
-];
+<!--save as index.html-->
 
-let result = companies.find(c => c.employees > 30);
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+    <title>Companies with Workforce > 30</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+</head>
+<body ng-controller="CompanyController">
 
-console.log(result);
+    <h2>Companies with Workforce &gt; 30</h2>
+
+    <button ng-click="showCompanies = true">Show Companies</button>
+
+    <ul ng-show="showCompanies">
+        <li ng-repeat="company in filteredCompanies">
+            ID: {{company.id}}, 
+            Name: {{company.name}}, 
+            Workforce: {{company.workforce}}
+        </li>
+    </ul>
+
+    <p ng-if="showCompanies && filteredCompanies.length == 0">
+        No companies found with workforce greater than 30.
+    </p>
+
+    <script>
+        angular.module('myApp', [])
+        .controller('CompanyController', ['$scope', function($scope) {
+            // Initialize companies array
+            $scope.companies = [
+                {id: 1, name: 'Infosys', workforce: 25},
+                {id: 2, name: 'Amazon', workforce: 40},
+                {id: 3, name: 'Flipcart', workforce: 15},
+                {id: 4, name: 'IBM', workforce: 20}
+            ];
+
+            $scope.filteredCompanies = $scope.companies.filter(function(c){
+                return c.workforce > 30;
+            });
+
+            $scope.showCompanies = false;
+        }]);
+    </script>
+
+</body>
+</html>
+
