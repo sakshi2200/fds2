@@ -1,37 +1,36 @@
 #q1
 
+<!--Save as index.html (single file) open in browser-->
+
 <!DOCTYPE html>
 <html ng-app="">
 <head>
-    <title>AngularJS Addition</title>
-    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <title>AngularJS Addition Example</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
 </head>
+<body>
 
-<body ng-init="a=0; b=0; showResult=false">
+<h2>AngularJS Addition of Two Numbers</h2>
 
-    <h2>Addition of Two Numbers</h2>
+<div ng-init="num1=0; num2=0; result=0">
+    
+    Number 1: <input type="number" ng-model="num1"><br><br>
+    Number 2: <input type="number" ng-model="num2"><br><br>
+    
+    <button ng-click="result = num1 + num2" 
+            ng-disabled="num1=='' || num2==''">
+        Add Numbers
+    </button><br><br>
+    
+    <div ng-show="result != 0">
+        <strong>Result: </strong><span ng-bind="result"></span>
+    </div>
 
-    Enter First Number:
-    <input type="number" ng-model="a"><br><br>
-
-    Enter Second Number:
-    <input type="number" ng-model="b"><br><br>
-
-    <button ng-click="showResult=true"
-            ng-disabled="a==='' || b===''">
-        Add
-    </button>
-
-    <button ng-click="showResult=false">
-        Hide Result
-    </button>
-
-    <h3 ng-show="showResult">
-        Sum: <span ng-bind="a+b"></span>
-    </h3>
+</div>
 
 </body>
 </html>
+
 
 
 #q2
