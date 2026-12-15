@@ -1,24 +1,29 @@
 #q1
 
 
+<!--save as index.html-->
+
 <!DOCTYPE html>
-<html>
+<html ng-app="">
 <head>
-    <title>Games List</title>
-    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <title>AngularJS List of Games</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
 </head>
+<body>
 
-<body ng-app="" ng-init="games=['Cricket','Football','Hockey','Tennis','Badminton']">
+<div ng-init="games=['Football','Cricket','Basketball','Tennis','Hockey']; showGames=false; heading='List of Games'">
 
-    <h2>AngularJS Games List</h2>
+    <h2 ng-bind="heading"></h2>
 
-    <p ng-bind="'Click the button to display games'"></p>
+    <button ng-click="showGames=true">
+        Show Games
+    </button>
 
-    <button ng-click="show=true">Show Games</button>
-
-    <ul ng-show="show">
+    <ul ng-show="showGames">
         <li ng-repeat="game in games">{{game}}</li>
     </ul>
+
+</div>
 
 </body>
 </html>
@@ -26,26 +31,49 @@
 
 #q2
 
+<!--save as index.html-->
+
 <!DOCTYPE html>
-<html>
-<body>
+<html ng-app="myApp">
+<head>
+    <title>Companies with Workforce > 30</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+</head>
+<body ng-controller="CompanyController">
 
-<h2>Find Company</h2>
-<p id="demo"></p>
+    <h2>Companies with Workforce &gt; 30</h2>
 
-<script>
-let companies = [
-    {id: 1, name: "Google", employees: 50},
-    {id: 2, name: "Microsoft", employees: 25},
-    {id: 3, name: "Amazon", employees: 40},
-    {id: 4, name: "Infosys", employees: 20}
-];
+    <button ng-click="showCompanies = true">Show Companies</button>
 
-let result = companies.find(company => company.employees > 30);
+    <ul ng-show="showCompanies">
+        <li ng-repeat="company in filteredCompanies">
+            ID: {{company.id}}, 
+            Name: {{company.name}}, 
+            Workforce: {{company.workforce}}
+        </li>
+    </ul>
 
-document.getElementById("demo").innerHTML =
-    "Company: " + result.name + "<br>Workforce: " + result.employees;
-</script>
+    <p ng-if="showCompanies && filteredCompanies.length == 0">
+        No companies found with workforce greater than 30.
+    </p>
+
+    <script>
+        angular.module('myApp', [])
+        .controller('CompanyController', ['$scope', function($scope) {
+            $scope.companies = [
+                {id: 1, name: 'ABC Corp', workforce: 25},
+                {id: 2, name: 'XYZ Ltd', workforce: 40},
+                {id: 3, name: 'PQR Inc', workforce: 15},
+                {id: 4, name: 'LMN Co', workforce: 20}
+            ];
+
+            $scope.filteredCompanies = $scope.companies.filter(function(c){
+                return c.workforce > 30;
+            });
+
+            $scope.showCompanies = false;
+        }]);
+    </script>
 
 </body>
 </html>
