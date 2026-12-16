@@ -1,49 +1,88 @@
 #q1
+//save as index.js
+//to run terminal:- node index.js
+//open api tester i.e postman
+//create post api request http://localhost:3000/users
+//select body raw json
+//type:- { "id":22,"title":"Singham Again","director":"Yash Raj"}
+//hit send
+
+
 const express = require('express');
+const bodyParser = require('body-parser');
+
 const app = express();
+const PORT = 3000;
 
-app.use(express.json());
+app.use(bodyParser.json());
 
-// Movies array
 let movies = [];
 
-// Create Movie
 app.post('/movies', (req, res) => {
-    movies.push(req.body);
-    res.json({
-        message: "Movie Added Successfully",
-        data: req.body
-    });
+  const { id, title, director } = req.body;
+
+  if (!id || !title || !director) {
+    return res.status(400).json({ error: 'Please provide id, title, and director' });
+  }
+
+  movies.push({ id, title, director });
+  res.status(201).json({ message: 'Movie added successfully', movie: { id, title, director } });
 });
 
-// Start Server
-app.listen(3000, () => {
-    console.log("Server running on port 3000");
+
+
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
 });
 
 #q2
 
-import { Component } from '@angular/core';
+<!DOCTYPE html>
+<html lang="en" ng-app="myApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Filter + Map Example</title>
 
-@Component({
-  selector: 'app-root',
-  template: `
-    <h2>Basketball Players</h2>
+  <!-- AngularJS CDN -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+</head>
+<body ng-controller="MainCtrl">
+
+    <h2>Students & Sport they play</h2>
     <ul>
-      <li *ngFor="let name of players">{{name}}</li>
+        <li ng-repeat="stud in students">
+            {{stud.name}} - {{stud.sport}}
+        </li>
     </ul>
-  `
-})
-export class AppComponent {
 
-  students = [
-    {name: 'Sakshi', game: 'Basketball'},
-    {name: 'Rahul', game: 'Cricket'},
-    {name: 'Priya', game: 'Basketball'},
-    {name: 'Amit', game: 'Football'}
-  ];
+  <h2>Students who play Basketball</h2>
 
-  players = this.students
-    .filter(s => s.game === 'Basketball')
-    .map(s => s.name);
-}
+  <ul>
+    <li ng-repeat="name in basketballPlayers">
+      {{ name }}
+    </li>
+  </ul>
+
+  <script>
+    var app = angular.module("myApp", []);
+
+    app.controller("MainCtrl", function($scope) {
+      
+      $scope.students = [
+        { name: 'Alice', sport: 'Basketball' },
+        { name: 'Bob', sport: 'Football' },
+        { name: 'Charlie', sport: 'Basketball' },
+        { name: 'David', sport: 'Tennis' }
+      ];
+
+      $scope.basketballPlayers = $scope.students
+        .filter(s => s.sport === 'Basketball')
+        .map(s => s.name);
+
+    });
+  </script>
+
+</body>
+</html>
+
