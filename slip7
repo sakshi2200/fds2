@@ -1,46 +1,74 @@
 #q1
 
-const fs = require('fs').promises;
+<!--Save as index.html (single file) open in browser-->
 
-async function readFiles() {
-    try {
-        let data1 = await fs.readFile('file1.txt', 'utf8');
-        let data2 = await fs.readFile('file2.txt', 'utf8');
-        let data3 = await fs.readFile('file3.txt', 'utf8');
+<!DOCTYPE html>
+<html ng-app="">
+<head>
+    <title>AngularJS Addition Example</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+</head>
+<body>
 
-        console.log(data1);
-        console.log(data2);
-        console.log(data3);
-    }
-    catch (err) {
-        console.log(err);
-    }
-}
+<h2>AngularJS Addition of Two Numbers</h2>
 
-readFiles();
+<div ng-init="num1=0; num2=0; result=0">
+    
+    Number 1: <input type="number" ng-model="num1"><br><br>
+    Number 2: <input type="number" ng-model="num2"><br><br>
+    
+    <button ng-click="result = num1 + num2" 
+            ng-disabled="num1=='' || num2==''">
+        Add Numbers
+    </button><br><br>
+    
+    <div ng-show="result != 0">
+        <strong>Result: </strong><span ng-bind="result"></span>
+    </div>
+
+</div>
+
+</body>
+</html>
 
 #q2
 
+//save as app.js
+//run on terminal:- num init -y
+//to run terminal:- node app.js
+//open api tester i.e postman
+//create post api request http://localhost:3000/products
+//select body raw json
+//type { "id":5,"name":"Alice","address":"Pune"}
+//hit send
+
+
+
 const express = require('express');
+const bodyParser = require('body-parser');
+
 const app = express();
+const PORT = 3000;
 
-app.use(express.json());
+app.use(bodyParser.json());
 
-// Users array
 let users = [];
 
-// Create User
 app.post('/users', (req, res) => {
-    users.push(req.body);
-    res.send("User Added Successfully");
+  const { id, name, address } = req.body;
+
+  if (!id || !name || !address) {
+    return res.status(400).json({ error: 'Please provide id, name, and address' });
+  }
+
+  users.push({ id, name, address });
+  res.status(201).json({ message: 'User added successfully', users });
 });
 
-// Read Users
 app.get('/users', (req, res) => {
-    res.json(users);
+  res.json(users);
 });
 
-// Start Server
-app.listen(3000, () => {
-    console.log("Server running on port 3000");
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
 });
