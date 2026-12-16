@@ -1,85 +1,83 @@
 #q1
 
+//save as app.js
+//run on terminal:- num init -y
+//to run terminal:- node app.js
+//open api tester i.e postman
+//create post api request http://localhost:3000/products
+//select body raw json
+//type { "id":5,"name":"Alice","address":"Pune"}
+//hit send
+
 const express = require('express');
+const bodyParser = require('body-parser');
+
 const app = express();
+const PORT = 3000;
 
-// Middleware to parse JSON data
-app.use(express.json());
-
-// Middleware to parse form data
-app.use(express.urlencoded({ extended: true }));
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: true }));
 
 let users = [];
 
-// POST route to create user
-app.post('/users', (req, res) => {
+function validateUser(req, res, next) {
+  const { id, name, address } = req.body;
 
-    const { name, email, age } = req.body;
+  if (!id || typeof id !== 'number') {
+    return res.status(400).json({ error: 'id is required and must be a number' });
+  }
+  if (!name || typeof name !== 'string') {
+    return res.status(400).json({ error: 'name is required and must be a string' });
+  }
+  if (!address || typeof address !== 'string') {
+    return res.status(400).json({ error: 'address is required and must be a string' });
+  }
 
-    // Input validation
-    if (!name || !email || !age) {
-        return res.status(400).json({
-            success: false,
-            message: 'All fields are required'
-        });
-    }
+  next(); 
+}
 
-    if (!email.includes('@')) {
-        return res.status(400).json({
-            success: false,
-            message: 'Invalid email address'
-        });
-    }
-
-    if (age <= 0) {
-        return res.status(400).json({
-            success: false,
-            message: 'Age must be greater than zero'
-        });
-    }
-
-    const user = {
-        id: users.length + 1,
-        name,
-        email,
-        age
-    };
-
-    users.push(user);
-
-    // Success response
-    res.status(201).json({
-        success: true,
-        message: 'User created successfully',
-        data: user
-    });
+app.post('/users', validateUser, (req, res) => {
+  const { id, name, address } = req.body;
+  users.push({ id, name, address });
+  res.status(201).json({ message: 'User added successfully', user: { id, name, address } });
 });
 
-// Error handling middleware
-app.use((err, req, res, next) => {
-    res.status(500).json({
-        success: false,
-        message: 'Internal Server Error'
-    });
+app.get('/users', (req, res) => {
+  res.json(users);
 });
 
-// Start server
-app.listen(3000, () => {
-    console.log('Server running on port 3000');
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
 });
+
 
 #q2
 
-import { Component } from '@angular/core';
+<!DOCTYPE html>
+<html lang="en" ng-app="myApp">
+<head>
+  <meta charset="UTF-8">
+  <title>User Input Example</title>
 
-@Component({
-  selector: 'app-student',
-  templateUrl: './student.component.html'
-})
-export class StudentComponent {
+  <!-- AngularJS CDN -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
 
-  name: string = 'Sakshi';
-  age: number = 22;
-  course: string = 'MSc Computer Science';
+</head>
+<body ng-controller="MainCtrl">
 
-}
+  <h2>Simple Angular Example</h2>
+
+  <input ng-model="name" placeholder="Enter your name">
+  <p>Hello, {{ name }}</p>
+
+  <script>
+    var app = angular.module("myApp", []);
+
+    app.controller("MainCtrl", function($scope) {
+      $scope.name = "";
+    });
+  </script>
+
+</body>
+</html>
+
