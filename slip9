@@ -1,14 +1,94 @@
 #q1
+<!--save as index.html-->
 
-let companies = [
-    {id: 1, name: "Google", employees: 50},
-    {id: 2, name: "Microsoft", employees: 25},
-    {id: 3, name: "Amazon", employees: 40},
-    {id: 4, name: "Infosys", employees: 20}
-];
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+    <title>Companies with Workforce > 30</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+</head>
+<body ng-controller="CompanyController">
 
-let result = companies.find(c => c.employees > 30);
+    <h2>Companies with Workforce &gt; 30</h2>
 
-console.log("Company Name:", result.name);
-console.log("Company ID:", result.id);
-console.log("Workforce:", result.employees);
+    <button ng-click="showCompanies = true">Show Companies</button>
+
+    <ul ng-show="showCompanies">
+        <li ng-repeat="company in filteredCompanies">
+            ID: {{company.id}}, 
+            Name: {{company.name}}, 
+            Workforce: {{company.workforce}}
+        </li>
+    </ul>
+
+    <p ng-if="showCompanies && filteredCompanies.length == 0">
+        No companies found with workforce greater than 30.
+    </p>
+
+    <script>
+        angular.module('myApp', [])
+        .controller('CompanyController', ['$scope', function($scope) {
+            // Initialize companies array
+            $scope.companies = [
+                {id: 1, name: 'Tata', workforce: 25},
+                {id: 2, name: 'Mahindra', workforce: 40},
+                {id: 3, name: 'Honda', workforce: 15},
+                {id: 4, name: 'Mini', workforce: 20}
+            ];
+
+            $scope.filteredCompanies = $scope.companies.filter(function(c){
+                return c.workforce > 30;
+            });
+
+            $scope.showCompanies = false;
+        }]);
+    </script>
+
+</body>
+</html>
+
+
+
+#q2
+
+//save as app.js
+//run on terminal:- num init -y
+//to run terminal:- node app.js
+//open api tester i.e postman
+//create post api request http://localhost:3000/products
+//select body raw json
+//type { "id":5,"name":"Alice","Address":"Pune"}
+//hit send
+
+
+
+const express = require('express');
+const bodyParser = require('body-parser');
+
+const app = express();
+const PORT = 3000;
+
+app.use(bodyParser.json());
+
+let users = [];
+
+app.post('/users', (req, res) => {
+  const { id, name, address } = req.body;
+
+  if (!id || !name || !address) {
+    return res.status(400).json({ error: 'Please provide id, name, and address' });
+  }
+
+  users.push({ id, name, address });
+  res.status(201).json({ message: 'User added successfully', users });
+});
+
+
+app.get('/users', (req, res) => {
+  res.json(users);
+});
+
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
+});
+
