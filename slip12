@@ -1,110 +1,107 @@
+Slip 12 
+Q1Write an AngularJS script to print details of Employee (employee name, employee Id, address 
+etc.) in tabular form using ng-repeat  
+ <!DOCTYPE html>  
+ 
+<html>  
+<script src= "C:\angular-1.8.0\angular-1.8.0\angular.js">  
+  </script>  
+<style>  
+    body {  
+        margin: 2%;  
+        font-size: 120%;  
+    }        
+    th,  
+   td {  
+        padding: 20px;  
+    }  
+</style>  
+<body ng-app="myApp" ng-controller="ListController">  
+    <h1>Bank Details</h1>  
+    <table border=1>  
+        <thead>  
+            <tr>  
+                <th>S.No</th>  
+                <th>Name</th>  
+                <th>Emp Id </th>  
+                <th>Address</th>  
+            </tr>  
+        </thead>  
+        <tr ng-repeat="i in bank">  
+            <td> {{i.sno}} </td>  
+            <td> {{i.name}} </td>  
+            <td> {{i.micr}} </td>  
+            <td> {{i.ifsc}} </td>  
+            <td> {{i.address}} </td>  
+        </tr>  
+    </table>    
+</body>  
+<script>  
+    var app = angular.module('myApp', []);  
+    app.controller(  
+      'ListController', function($scope) {  
+        $scope.bank = [{  
+                sno: 1,  
+                name: 'SBI',  
+                micr: 'sbi123', 
+                address: "satara",  
+ 
+            }, {  
+ 
+                sno: 2,  
+                name: 'BOI',  
+                micr: 'boi123',  
+                address: "Pune",  
+ 
+            }, {  
+ 
+                sno: 3,  
+                name: 'RBI',  
+                micr: 'rbi123',  
+                 
+                address: "kolhapur",  
+ 
+            }, {  
+ 
+                sno: 4,  
+                name: 'BOM',  
+                micr: 'bom123',  
+                address: "goa",  
+ 
+            }, {  
+ 
+                sno: 5,  
+                name: 'BOB',           
+               micr: 'bob123',  
+                address: "satara",  
+            }  
+        ];  
+});  
+</script>  
+</html> 
 
-#q1
 
-<!DOCTYPE html>
-<html ng-app="employeeApp">
-<head>
-    <title>Employee Details</title>
-    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
-    <style>
-        table {
-            border-collapse: collapse;
-            width: 70%;
-        }
-        th, td {
-            border: 1px solid #000;
-            padding: 8px;
-            text-align: left;
-        }
-        th {
-            background-color: #f2f2f2;
-        }
-    </style>
-</head>
-<body ng-controller="EmployeeController">
-
-    <h2>Employee Details</h2>
-
-    <table>
-        <tr>
-            <th>Employee ID</th>
-            <th>Name</th>
-            <th>Pin Code</th>
-            <th>Address</th>
-        </tr>
-        <tr ng-repeat="emp in employees">
-            <td>{{ emp.id }}</td>
-            <td>{{ emp.name }}</td>
-            <td>{{ emp.pinCode }}</td>
-            <td>{{ emp.address }}</td>
-        </tr>
-    </table>
-
-    <script>
-        angular.module('employeeApp', [])
-        .controller('EmployeeController', ['$scope', function($scope) {
-            
-            $scope.employees = [
-                { id: 101, name: 'Alice', pinCode: '560001', address: 'MG Road, Bangalore' },
-                { id: 102, name: 'Bob', pinCode: '110001', address: 'Connaught Place, Delhi' },
-                { id: 103, name: 'Charlie', pinCode: '400001', address: 'Marine Drive, Mumbai' },
-                { id: 104, name: 'David', pinCode: '600001', address: 'Anna Salai, Chennai' }
-            ];
-        }]);
-    </script>
-
-</body>
-</html>
-
-
-#q2
-
-//save as app.js
-//run on terminal:- num init -y
-//to run terminal:- node app.js
-//open api tester i.e postman
-//create post api request http://localhost:3000/products
-//select body raw json
-//type { "id":5,"name":"Alice","Address":"Pune"}
-//hit send
-
-const express = require('express');
-const bodyParser = require('body-parser');
-
-const app = express();
-const PORT = 3000;
-
-app.use(bodyParser.json());
-app.use(bodyParser.urlencoded({ extended: true }));
-
-let users = [];
-
-function validateUser(req, res, next) {
-  const { id, name, address } = req.body;
-
-  if (!id || typeof id !== 'number') {
-    return res.status(400).json({ error: 'id is required and must be a number' });
-  }
-  if (!name || typeof name !== 'string') {
-    return res.status(400).json({ error: 'name is required and must be a string' });
-  }
-  if (!address || typeof address !== 'string') {
-    return res.status(400).json({ error: 'address is required and must be a string' });
-  }
-
-  next(); 
-}
-
-app.post('/users', validateUser, (req, res) => {
-  const { id, name, address } = req.body;
-  users.push({ id, name, address });
-  res.status(201).json({ message: 'User added successfully', user: { id, name, address } });
-});
-
-app.get('/users', (req, res) => {
-  res.json(users);
-});
-
-app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
-});
+Q2 Develop an Express.js application that defines routes for Create operations  
+on a resource (User). 
+const express = require('express'); 
+const bodyParser = require('body-parser'); 
+const app = express(); 
+const PORT = 3000; 
+// Middleware for parsing JSON bodies 
+app.use(bodyParser.json()); 
+// In-memory "database" to store users 
+let User = []; 
+// Create a new user (Create) 
+app.post('/ User ', (req, res) => { 
+const { name, actro} = req.body; 
+const newUser = { id: movies.length + 1, name, email }; 
+movies.push(newUser); 
+res.status(201).json(newUser); 
+}); 
+app.get('/ User ', (req, res) => { 
+res.json(User); 
+}); 
+// Start the server 
+app.listen(PORT, () => { 
+console.log(`Server is running on http://localhost:${PORT}`); 
+}); 
