@@ -1,74 +1,56 @@
-#q1
+Slip 7 
+Q1 Create a Node.js application that reads data from multiple files asynchronously using 
+promises and async/await. 
+const fs = require('fs'); 
+const readFilePromise = (fileName, encoding) => { 
+return new Promise((resolve, reject) => { 
+fs.readFile(fileName, encoding, (err, data) => { 
+if (err) { 
+return reject(err); 
+} 
+resolve(data); 
+}); 
+}); 
+} 
+readFilePromise('./input.txt', 'utf8') 
+.then(data => { 
+console.log(data); 
+}) 
+.catch(err => { 
+console.log(err); 
+}); 
 
-<!--Save as index.html (single file) open in browser-->
-
-<!DOCTYPE html>
-<html ng-app="">
-<head>
-    <title>AngularJS Addition Example</title>
-    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
-</head>
-<body>
-
-<h2>AngularJS Addition of Two Numbers</h2>
-
-<div ng-init="num1=0; num2=0; result=0">
-    
-    Number 1: <input type="number" ng-model="num1"><br><br>
-    Number 2: <input type="number" ng-model="num2"><br><br>
-    
-    <button ng-click="result = num1 + num2" 
-            ng-disabled="num1=='' || num2==''">
-        Add Numbers
-    </button><br><br>
-    
-    <div ng-show="result != 0">
-        <strong>Result: </strong><span ng-bind="result"></span>
-    </div>
-
-</div>
-
-</body>
-</html>
-
-#q2
-
-//save as app.js
-//run on terminal:- num init -y
-//to run terminal:- node app.js
-//open api tester i.e postman
-//create post api request http://localhost:3000/products
-//select body raw json
-//type { "id":5,"name":"Alice","address":"Pune"}
-//hit send
-
-
-
-const express = require('express');
-const bodyParser = require('body-parser');
-
-const app = express();
-const PORT = 3000;
-
-app.use(bodyParser.json());
-
-let users = [];
-
-app.post('/users', (req, res) => {
-  const { id, name, address } = req.body;
-
-  if (!id || !name || !address) {
-    return res.status(400).json({ error: 'Please provide id, name, and address' });
-  }
-
-  users.push({ id, name, address });
-  res.status(201).json({ message: 'User added successfully', users });
-});
-
-app.get('/users', (req, res) => {
-  res.json(users);
-});
-
-app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
-});
+Q2 Develop an Express.js application that defines routes for Create and Read operations 
+on a resource (User). 
+const express = require('express'); 
+const bodyParser = require('body-parser'); 
+const app = express(); 
+const PORT = 3000; 
+// Middleware for parsing JSON bodies 
+app.use(bodyParser.json()); 
+// In-memory "database" to store users 
+let users = []; 
+// Create a new user (Create) 
+app.post('/users', (req, res) => { 
+const { name, email } = req.body; 
+const newUser = { id: users.length + 1, name, email }; 
+users.push(newUser); 
+res.status(201).json(newUser); 
+}); 
+// Read all users (Read) 
+app.get('/users', (req, res) => { 
+res.json(users); 
+}); 
+// Read a single user by ID (Read) 
+app.get('/users/:id', (req, res) => { 
+const userId = parseInt(req.params.id, 10); 
+const user = users.find(u => u.id === userId); 
+if (!user) { 
+return res.status(404).json({ message: 'User not found' }); 
+} 
+res.json(user); 
+}); 
+// Start the server 
+app.listen(PORT, () => { 
+console.log(`Server is running on http://localhost:${PORT}`); 
+}); 
